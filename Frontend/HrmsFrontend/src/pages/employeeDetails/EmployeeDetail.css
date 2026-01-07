@@ -1,0 +1,387 @@
+/* Color Variables (Simplified to match Tailwind/Sidebar) */
+:root {
+    --bg-dark: #1a202c; /* gray-900 */
+    --bg-card: #2d3748; /* gray-800 */
+    --text-light: #e2e8f0; /* gray-200/300 */
+    --text-muted: #cbd5e0; /* gray-400 for labels/secondary */
+    --highlight: #667eea; /* indigo-400 */
+    --border-subtle: #4a5568; /* gray-600 */
+    --btn-success: #48bb78; /* green-500 */
+    --status-green: #48bb78;
+    --status-yellow: #ecc94b;
+    --status-red: #e53e3e;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Base Layout */
+.full-page-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Fixed Header (accounts for sidebar width) */
+.hrms-header {
+    background-color: var(--bg-card);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    position: fixed;
+    top: 0;
+    left: 256px; /* Sidebar width */
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content Area (accounts for fixed sidebar and header) */
+.main-content-area {
+    flex-grow: 1;
+    padding: 1.5rem 2.5rem;
+    margin-left: 256px; /* Match sidebar width */
+    margin-top: 5rem; /* Adjust based on actual header height */
+    width: calc(100% - 256px); /* Prevent overflow */
+    box-sizing: border-box;
+}
+
+/* Employee Detail Page Header */
+.employee-detail-page-header {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.employee-avatar img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--highlight);
+}
+
+.employee-title-info h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    color: var(--text-light);
+}
+
+.employee-title-info p {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.employee-title-info .separator {
+    margin: 0 0.5rem;
+    color: var(--text-muted);
+}
+
+.header-actions {
+    margin-left: auto;
+}
+
+.btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-edit-profile {
+    background-color: var(--btn-success);
+    color: #ffffff;
+}
+
+.btn-edit-profile:hover {
+    background-color: #38a169; /* Darker green */
+}
+
+/* Tab Navigation */
+.employee-detail-tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    background-color: var(--bg-card);
+    border-radius: 0.5rem;
+    padding: 0.3rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-button {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.8rem 1rem;
+    background-color: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 0.375rem;
+    text-align: center;
+}
+
+.tab-button:hover {
+    background-color: var(--border-subtle); /* Matches gray-600 hover */
+    color: var(--text-light);
+}
+
+.tab-button.active {
+    background-color: var(--highlight);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--highlight);
+}
+
+/* Info Rows */
+.info-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.info-row:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.info-label {
+    flex: 1;
+    min-width: 140px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding-right: 1.25rem;
+}
+
+.info-value {
+    flex: 2;
+    min-width: 180px;
+    color: var(--text-light);
+}
+
+/* Grid layout for tabs */
+.tab-content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.full-width-card {
+    grid-column: 1 / -1;
+}
+
+/* Table Styling */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1rem;
+    color: var(--text-light);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: var(--bg-card);
+}
+
+table th,
+table td {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+table th {
+    color: var(--highlight);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8em;
+}
+
+table tbody tr {
+    background-color: var(--bg-card);
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #384252; /* Slightly different gray for subtle stripe */
+}
+
+table tbody tr:hover {
+    background-color: var(--border-subtle);
+    cursor: pointer;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Indicators */
+.status-indicator {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.25rem;
+    font-size: 0.8em;
+    font-weight: 500;
+    text-transform: capitalize;
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+}
+
+.status-indicator.approved, .status-indicator.on-time {
+    background-color: var(--status-green);
+    color: #fff;
+}
+
+.status-indicator.pending {
+    background-color: var(--status-yellow);
+    color: #333;
+}
+
+.status-indicator.rejected, .status-indicator.absent {
+    background-color: var(--status-red);
+    color: #fff;
+}
+
+.status-indicator.late {
+    background-color: var(--status-yellow);
+    color: #333;
+}
+
+/* Loading/Error States */
+.loading-state, .error-state, .empty-state {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.1em;
+    color: var(--text-muted);
+}
+
+.error-state {
+    color: var(--status-red);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2d3748;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--highlight);
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8e9fe3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hrms-header {
+        left: 0;
+        width: 100%;
+    }
+    .main-content-area {
+        margin-left: 0;
+        padding: 1rem;
+        width: 100%;
+        margin-top: 4.5rem;
+    }
+    .employee-detail-page-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .header-actions {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+    .tab-button {
+        padding: 0.7rem 0.5rem;
+        font-size: 0.85rem;
+        min-width: unset;
+        flex-basis: auto;
+    }
+    .employee-detail-tabs {
+        padding: 0.2rem;
+    }
+    .info-row {
+        flex-direction: column;
+        margin-bottom: 0.8rem;
+        padding-bottom: 0.3rem;
+    }
+    .info-label {
+        margin-bottom: 0.3rem;
+        min-width: unset;
+        padding-right: 0;
+    }
+    .info-value {
+        min-width: unset;
+    }
+    .tab-content-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    table th, table td {
+        padding: 0.7rem 0.8rem;
+    }
+}
